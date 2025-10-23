@@ -24,6 +24,6 @@ namespace Szabo_Brigitta_Lab2.Models
         [Display(Name = "Author Entity")]
         public int? AuthorID { get; set; }
         public Author? Author { get; set; }
-
+        public ICollection<BookCategory>? BookCategories { get; set; }
     }
 }
