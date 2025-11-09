@@ -1,0 +1,69 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h1>Create a new account</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" name="Input.Email" class="form-control" />
+                <label asp-for="Input.Email"></label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" name="Input.Password" class="form-control" />
+                <label asp-for="Input.Password"></label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.ConfirmPassword" name="Input.ConfirmPassword" class="form-control" />
+                <label asp-for="Input.ConfirmPassword"></label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <h4>Member Details</h4>
+            <hr />
+
+            <div class="form-floating mb-3">
+                <input asp-for="Member.FirstName" class="form-control" />
+                <label asp-for="Member.FirstName"></label>
+                <span asp-validation-for="Member.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Member.LastName" class="form-control" />
+                <label asp-for="Member.LastName"></label>
+                <span asp-validation-for="Member.LastName" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Member.Adress" class="form-control" />
+                <label asp-for="Member.Adress"></label>
+                <span asp-validation-for="Member.Adress" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Member.Phone" class="form-control" />
+                <label asp-for="Member.Phone"></label>
+                <span asp-validation-for="Member.Phone" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
