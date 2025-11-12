@@ -1,14 +1,17 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Szabo_Brigitta_Lab2.Data;
 using Szabo_Brigitta_Lab2.Models;
 using Szabo_Brigitta_Lab2.Models.ViewModels;
 
 namespace Szabo_Brigitta_Lab2.Pages.Categories
 {
+    [Authorize(Roles = "Admin")]
+
     public class IndexModel : PageModel
     {
         private readonly Szabo_Brigitta_Lab2Context _context;
